@@ -6,7 +6,7 @@
 
 # Vikunja's own image, built daily from main (matches this fork's frontend). Re-pin when the
 # fork syncs with upstream: docker buildx imagetools inspect vikunja/vikunja:unstable
-FROM vikunja/vikunja:unstable@sha256:2b97828cdf0f59351443a405207ab613e697050ccdfe1c24d2cd6e542d8261a4 AS vikunja
+FROM vikunja/vikunja:unstable@sha256:a4885f7e666b2a9fa5487c6f2e08b180d47ec97ee04ef0214147248903baeb41 AS vikunja
 FROM litestream/litestream:0.5.18-scratch AS litestream
 
 FROM alpine:3.22
