@@ -1223,7 +1223,7 @@
     "checklistTotal": "{checked} of {total} tasks",
     "checklistAllDone": "{total} tasks",
     "show": {
-      "titleCurrent": "Current Tasks",
+      "titleCurrent": "Current Issues",
       "noDates": "Show tasks without date",
       "overdue": "Show overdue tasks",
       "fromuntil": "Tasks from {from} until {until}",
