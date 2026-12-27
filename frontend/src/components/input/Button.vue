@@ -140,11 +140,13 @@ const showLoading = useDelayedLoading(() => props.loading)
 
 	// Primary variant (default, explicit)
 	&.is-primary {
-		background-color: var(--primary);
+		--button-primary: hsl(262deg 72% 52%);
+
+		background-color: var(--button-primary);
 		color: var(--button-text-color);
 
 		&:hover {
-			background-color: var(--primary-dark, color-mix(in srgb, var(--primary) 85%, black));
+			background-color: color-mix(in srgb, var(--button-primary) 85%, black);
 		}
 	}
 
