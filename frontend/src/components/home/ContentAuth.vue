@@ -41,6 +41,10 @@
 
 				<QuickActions />
 
+				<Message class="maintenance-banner d-print-none">
+					Vikunja will be offline on Saturday from 10:00 to 11:00 UTC while we upgrade the server.
+				</Message>
+
 				<RouterView
 					v-slot="{ Component }"
 					:route="routeWithModal"
@@ -84,6 +88,7 @@ import {SHORTCUTS} from '@/constants/shortcuts'
 import Navigation from '@/components/home/Navigation.vue'
 import QuickActions from '@/components/quick-actions/QuickActions.vue'
 import BaseButton from '@/components/base/BaseButton.vue'
+import Message from '@/components/misc/Message.vue'
 
 import {useBaseStore} from '@/stores/base'
 
@@ -159,6 +164,10 @@ onBeforeUnmount(() => {
 </script>
 
 <style lang="scss" scoped>
+.maintenance-banner {
+	margin-block-end: 1rem;
+}
+
 .menu-hide-button {
 	position: fixed;
 	inset-block-start: 0.5rem;
