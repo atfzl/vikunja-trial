@@ -54,17 +54,6 @@
 				</li>
 				<li>
 					<RouterLink
-						v-shortcut="SHORTCUTS.navigation.labels"
-						:to="{ name: 'labels.index'}"
-					>
-						<span class="menu-item-icon icon">
-							<Icon icon="tags" />
-						</span>
-						{{ $t('label.title') }}
-					</RouterLink>
-				</li>
-				<li>
-					<RouterLink
 						v-shortcut="SHORTCUTS.navigation.teams"
 						:to="{ name: 'teams.index'}"
 					>
