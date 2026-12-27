@@ -22,7 +22,10 @@ jobs:
           node-version-file: frontend/.nvmrc
           cache: pnpm
           cache-dependency-path: frontend/pnpm-lock.yaml
-      - run: npx -y @mime8/cli@1 build --build "cd frontend && pnpm install --frozen-lockfile && pnpm build" --out frontend/dist
-      - run: npx -y @mime8/cli@1 run
+      # The frontend's "build" script, written out so that Vite gets the option for hidden source
+      # maps, which tell mime8 which sessions a pull request can affect. mime8 takes the source's
+      # text out of them before it sends them, from 1.2.0 on.
+      - run: npx -y @mime8/cli@^1.2.0 build --build "cd frontend && pnpm install --frozen-lockfile && pnpm exec vite build --sourcemap hidden && pnpm exec workbox copyLibraries dist/" --out frontend/dist
+      - run: npx -y @mime8/cli@^1.2.0 run
         env:
           MIME8_TOKEN: ${{ secrets.MIME8_TOKEN }}
