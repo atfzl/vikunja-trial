@@ -313,6 +313,11 @@ const isOverdue = computed(() => (
 ))
 
 async function markAsDone(done: boolean) {
+	// Nothing to save when the task is already in that state.
+	if (task.value.done !== done) {
+		return
+	}
+
 	// Start the save immediately and let the checkbox animation finish before refreshing the list.
 	const [result] = await Promise.all([
 		setDone(task.value, done),
