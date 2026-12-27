@@ -36,7 +36,7 @@
 					:style="getLabelStyles(label)"
 					class="tag"
 				>
-					<span>{{ label.title }}</span>
+					<span>{{ label.title }} ({{ label.tasks.length }})</span>
 					<BaseButton
 						v-if="userInfo?.id === label.created_by?.id"
 						class="label-edit-button is-small"
