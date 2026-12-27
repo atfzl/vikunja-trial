@@ -348,6 +348,22 @@
 						</TaskPropertyRow>
 
 						<TaskPropertyRow
+							name="estimate"
+							icon="history"
+							label="Estimate"
+							:is-set="true"
+							:can-write="canWrite"
+						>
+							<input
+								class="input"
+								type="text"
+								aria-label="Estimate"
+								placeholder="2 hours"
+								:disabled="!canWrite"
+							>
+						</TaskPropertyRow>
+
+						<TaskPropertyRow
 							name="percent-done"
 							icon="percent"
 							:label="$t('task.attributes.percentDone')"
