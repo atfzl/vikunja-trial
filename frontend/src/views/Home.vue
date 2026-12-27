@@ -87,14 +87,14 @@ watch(() => route.query, query => {
 }, {immediate: true})
 
 const projectHistory = computed(() => {
-	// If we don't check this, it tries to load the project background right after logging out	
-	if(!authStore.authenticated) {
+	// Without this check, it tries to load the project background right after logging out.
+	if (!authStore.authenticated) {
 		return []
 	}
-	
+
 	return getHistory()
-		.map(l => projectList.projects[l.id])
-		.filter(l => Boolean(l))
+		.map(({id}) => projectList.projects[id])
+		.filter(project => project !== undefined)
 })
 
 const tasksLoaded = ref(false)
@@ -103,11 +103,11 @@ const deletionScheduledAt = computed(() => parseDateOrNull(authStore.info?.delet
 
 // Extract label IDs from query parameter
 const labelIds = computed(() => {
-	const labelsParam = route.query.labels
-	if (!labelsParam) {
+	const {labels} = route.query
+	if (!labels) {
 		return undefined
 	}
-	return Array.isArray(labelsParam) ? labelsParam.filter((id): id is string => id !== null) : [labelsParam]
+	return [labels].flat().filter((id): id is string => id !== null)
 })
 
 // This is to reload the tasks list after adding a new task through the global task add.
@@ -119,8 +119,7 @@ function updateTaskKey() {
 }
 
 function handleClearLabelFilter() {
-	const query = {...route.query}
-	delete query.labels
+	const {labels: _labels, ...query} = route.query
 	router.push({
 		name: route.name as string,
 		query,
