@@ -51,6 +51,10 @@ const minimumPriority = computed(() => {
 </script>
 
 <style lang="scss" scoped>
+.priority-label {
+	font-weight: 700;
+}
+
 .high-priority {
 	color: var(--danger-text);
 	inline-size: auto !important; // To override the width set in tasks
